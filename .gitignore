@@ -1,3 +1,6 @@
 *.o
 push_swap
 *.a
+*.out
+*.swp
+.*.swp
