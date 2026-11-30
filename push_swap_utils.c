@@ -6,33 +6,33 @@
 /*   By: asanz-al <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 17:04:21 by asanz-al          #+#    #+#             */
-/*   Updated: 2026/11/18 18:39:59 by asanz-al         ###   ########.fr       */
+/*   Updated: 2026/11/30 12:39:12 by anmarti2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int    stack_len(t_stack *stack)
+int	stack_len(t_stack *stack)
 {
-    int    len;
+	int	len;
 
-    if (!stack)
-        return (0);
-    len = 0;
-    while (stack)
-    {
-        stack = stack->next;
-        len++;
-    }
-    return (len);
+	if (!stack)
+		return (0);
+	len = 0;
+	while (stack)
+	{
+		stack = stack->next;
+		len++;
+	}
+	return (len);
 }
 
-void    free_stack(t_stack **stack)
+void	free_stack(t_stack **stack)
 {
-	t_stack *tmp;
+	t_stack	*tmp;
 
 	if (!stack || !*stack)
-		return;
+		return ;
 	while (*stack)
 	{
 		tmp = (*stack)->next;

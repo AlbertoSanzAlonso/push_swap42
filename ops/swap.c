@@ -6,7 +6,7 @@
 /*   By: asanz-al <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 19:37:20 by asanz-al          #+#    #+#             */
-/*   Updated: 2026/11/26 13:14:33 by anmarti2         ###   ########.fr       */
+/*   Updated: 2026/11/30 12:06:30 by anmarti2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ void	swap(t_stack **stack, char letter, t_opscount *ops_counter)
 	}
 	else if (letter == 'b')
 	{
-	write(1, "sb\n", 3);
+		write(1, "sb\n", 3);
 		ops_counter->sb++;
 	}
 }

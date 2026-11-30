@@ -6,13 +6,13 @@
 /*   By: asanz-al <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 16:52:58 by asanz-al          #+#    #+#             */
-/*   Updated: 2026/11/26 11:43:07 by anmarti2         ###   ########.fr       */
+/*   Updated: 2026/11/30 12:06:14 by anmarti2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	push(t_stack **dst, t_stack **src, char letter, t_opscount *ops_counter)
+void	push(t_stack **dst, t_stack **src, char letter, t_opscount *op_counter)
 {
 	t_stack	*tmp;
 
