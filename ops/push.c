@@ -26,6 +26,7 @@ void	push(t_stack **dst, t_stack **src, char letter, t_opscount *ops_counter)
 	{
 		write(1, "pb\n", 3);
 		ops_counter->pb++;
+	}
 	else if (letter == 'b')
 	{
 		write(1, "pa\n", 3);

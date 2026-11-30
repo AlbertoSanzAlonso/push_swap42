@@ -1,4 +1,4 @@
-#include "../push_swap.h"
+#include "push_swap.h"
 #include <stdio.h>
 #include <string.h>
 #include <limits.h>

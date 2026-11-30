@@ -28,7 +28,7 @@ int	safe_atoi(char *s, int *out)
 	return (1);
 }
 
-int	is_valid_int(char *s)
+static int	is_valid_int(char *s)
 {
 	int	i;
 
