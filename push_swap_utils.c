@@ -6,41 +6,11 @@
 /*   By: asanz-al <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 17:04:21 by asanz-al          #+#    #+#             */
-/*   Updated: 2026/11/10 13:59:24 by asanz-al         ###   ########.fr       */
+/*   Updated: 2026/11/18 18:39:59 by asanz-al         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-int    stack_len(t_stack *stack)
-{
-    int    len;
-
-    if (!stack)
-        return (0);
-    len = 0;
-    while (stack)
-    {
-        stack = stack->next;
-        len++;
-    }
-    return (len);
-}
-
-void    free_stack(t_stack **stack)
-{
-	t_stack *tmp;
-
-	if (!stack || !*stack)
-		return;
-	while (*stack)
-	{
-		tmp = (*stack)->next;
-        free(*stack);
-        *stack = tmp;
-    }
-    *stack = NULL;
-}
 
 float	compute_disorder(t_stack *stack)
 {

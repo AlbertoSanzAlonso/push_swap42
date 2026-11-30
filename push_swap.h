@@ -1,16 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: asanz-al <marvin@42.fr>                    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/09 16:27:06 by asanz-al          #+#    #+#             */
-/*   Updated: 2026/11/18 18:40:02 by asanz-al         ###   ########.fr       */
-/*   Updated: 2026/11/10 13:55:50 by asanz-al         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
@@ -20,48 +7,56 @@
 
 // Types
 
-typedef	struct	s_stack
+typedef enum e_strategy
 {
-	int	number;
-    int rel_pos;
-	struct s_stack	*next;
-}	t_stack;
+	STRAT_SIMPLE,
+	STRAT_MEDIUM,
+	STRAT_COMPLEX,
+	STRAT_ADAPTIVE
+} t_strategy;
 
-typedef struct s_ctx
+typedef struct s_stack
 {
-	t_stack *a;
-	t_stack *b;
-	int	n;
-	float	disorder;
-	int	ops[11];
-}	t_ctx;
+	int				number;
+	int				rel_pos;
+	struct s_stack	*next;
+} t_stack;
 
 typedef struct s_opscount
 {
-    int    sa;
-    int    sb;
-    int    ss;
-    int    pa;
-    int    pb;
-    int    ra;
-    int    rb;
-    int    rr;
-    int    rra;
-    int    rrr;
-}    t_opscount;
+	int sa;
+	int sb;
+	int ss;
+	int pa;
+	int pb;
+	int ra;
+	int rb;
+	int rr;
+	int rra;
+	int rrb;
+	int rrr;
+} t_opscount;
+
+typedef struct s_ctx
+{
+	t_stack		*a;
+	t_stack		*b;
+	int			n;
+	float		disorder;
+	t_opscount	ops;
+	t_strategy	strategy;
+	int			bench;
+} t_ctx;
 
 // Parsing
 
-int	safe_atoi(char *s, int *out);
-int	is_valid_int(char *s);
-int	parse_args(int argc, char **argv, int *arr);
-int	has_duplicates(int *arr, int n);
-float	compute_disorder(f_stack *stack);
-void	free_stack(t_stack·**stack);
+int		safe_atoi(char *s, int *out);
+int		is_valid_int(char *s);
+int		parse_args(int argc, char **argv, int *arr);
+int		has_duplicates(int *arr, int n);
 
 // Utils
 
-int    stack_len(t_stack *stack);
 char	**ft_split(char const *s, char c);
 void	free_stack(t_stack **stack);
 float	compute_disorder(t_stack *stack);
