@@ -32,3 +32,14 @@ float	compute_disorder(t_stack *stack)
 		return (0);
 	return (mistakes / total_pairs);
 }
+
+void	free_split(char **stack)
+{
+	if (!stack)
+		return ;
+	if (*stack)
+	{
+		free(*stack);
+		*stack = NULL;
+	}
+}

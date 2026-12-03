@@ -13,7 +13,7 @@ int	stack_len(t_stack *s)
 	return (len);
 }
 
-int	t_is_sorted(t_stack *s)
+int	is_sorted(t_stack *s)
 {
 	while (s && s->next)
 	{
@@ -24,7 +24,7 @@ int	t_is_sorted(t_stack *s)
 	return (1);
 }
 
-int	t_has_dup(t_stack *a, int n)
+int	has_dup(t_stack *a, int n)
 {
 	while (a)
 	{

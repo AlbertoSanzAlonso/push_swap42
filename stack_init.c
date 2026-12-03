@@ -3,7 +3,7 @@
 #include <string.h>
 #include <limits.h>
 
-static	t_stack	*t_new_node(int n)
+static	t_stack	*new_node(int n)
 {
 	t_stack	*node;
 
@@ -15,7 +15,7 @@ static	t_stack	*t_new_node(int n)
 	return (node);
 }
 
-static void	t_add_back(t_stack **s, t_stack *node)
+static void	add_back(t_stack **s, t_stack *node)
 {
 	t_stack	*tmp;
 
@@ -30,14 +30,43 @@ static void	t_add_back(t_stack **s, t_stack *node)
 	tmp->next = node;
 }
 
-int	stack_init(int argc, char **argv, int i)
+static int add_tokens(t_stack **a, char **nbs)
+{
+	int		j;
+	int		n;
+	t_stack	*node;
+
+	j = 0;
+	while (nbs[j])
+	{
+		if (is_valid_int(nbs[j]))
+		{
+			if (!safe_atoi(nbs[j], &n) || has_dup(*a, n))
+			{
+				free_stack(a);
+				return (free_split(nbs), 0);
+			}
+			else
+			{
+				node = new_node(n);
+				add_back(a, node);
+			}
+		}
+		else
+		{
+			free_stack(a);
+			return (free_split(nbs), 0);
+		}
+		j++;
+	}
+	return (1);
+}
+
+t_stack	*stack_init(int argc, char **argv, int i)
 {
 	t_stack		*a;
-	t_stack		**tmp;
 	char		**nbs;
 	int			j;
-	int			n;
-	t_stack		*node;
 
 	a = NULL;
 	while (i < argc)
@@ -46,24 +75,12 @@ int	stack_init(int argc, char **argv, int i)
 		if (argv[i][0])
 		{
 			j = 0;
-			while (nbs[j])
-			{
-				if (is_valid_int(nbs[j]))
-				{
-					if (t_has_dup(a, safe_atoi(nbs[j], &n)))
-						return (0);
-					else
-					{
-						node = t_new_node(n);
-						t_add_back(&a, node);
-					}
-				}
-				else
-					return (0);
-			j++;
-			}	
+			if (!add_tokens(&a, nbs))
+				return (NULL);			
+			j++;	
 		}
+		free_split(nbs);
 		i++;
 	}
-	return (0);
+	return (a);
 }
