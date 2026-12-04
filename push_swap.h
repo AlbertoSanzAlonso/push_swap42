@@ -39,20 +39,21 @@ typedef struct s_opscount
 
 typedef struct s_ctx
 {
-	t_stack		*a;
-	t_stack		*b;
-	int			n;
-	float		disorder;
-	t_opscount	ops;
-	t_strategy	strategy;
-	int			bench;
-} t_ctx;
+    t_stack     *a;
+    t_stack     *b;
+    t_opscount  ops;
+    int         n;
+    float       disorder;
+    t_strategy  strategy;
+    int         bench;
+}   t_ctx;
+
 
 // Parsing
 
 int		safe_atoi(char *s, int *out);
 int		is_valid_int(char *s);
-int		parse_args(int argc, char **argv, int *arr);
+int		parse_args(int argc, char **argv, int *arr, t_ctx *ctx);
 int		args_dup(int *arr, int n);
 
 // Utils
@@ -62,7 +63,7 @@ int		is_sorted(t_stack *s);
 int		has_dup(t_stack *a, int n);
 void	free_stack(t_stack **s);
 int		max_pos(t_stack *stack);
-float	compute_disorder(t_stack *stack);
+float	compute_disorder(int *arr, int n);
 void	free_split(char **stack);
 char	*ft_strtrim(char const *s1, char const *set);
 int		ft_printf(const char *format, ...);

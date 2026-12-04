@@ -1,3 +1,4 @@
+#include "push_swap.h"
 #include <unistd.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -47,19 +48,28 @@ static int	is_valid_int(char *s)
 	return (1);
 }
 
-int	parse_args(int argc, char **argv, int *arr)
+int	parse_args(int argc, char **argv, int *arr, t_ctx *ctx)
 {
 	int	i;
+	int	k;
 
 	i = 1;
+	k = 0;
 	while (i < argc)
 	{
-		if (!is_valid_int(argv[i]))
+    	if (is_flag(argv[i]))
+    	{
+        	i++;
+        	continue ;
+    	}
+    	if (!is_valid_int(argv[i]) || !safe_atoi(argv[i], &arr[k]))
 			return (0);
-		if (!safe_atoi(argv[i], &arr[i - 1]))
-			return (0);
-		i++;
+    	k++;
+    	i++;
 	}
+	ctx->n = k;
+	if (args_dup(arr, ctx->n))
+		return (0);
 	return (1);
 }
 

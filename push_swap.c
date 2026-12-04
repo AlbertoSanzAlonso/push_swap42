@@ -12,22 +12,31 @@ static void    init_ctx(t_ctx *ctx)
 
 int main(int argc, char **argv)
 {
-    t_ctx	ctx;
-    t_opscount	*counter;
-    t_stack    *a;
-    t_stack    *b;
-    int i;
-    int arr[argc - 1];
+    t_ctx	    ctx;
+    int         *arr;
     
     if (argc < 2)
         return (0);
-    a = NULL;
-    b = NULL;
+    arr = malloc(sizeof(int) * (argc - 1));
+    if (!arr)
+        return (1);
+    if (!parse_args(argc, argv, arr, &ctx))
+    {
+        write(2, "Error\n", 6);
+        free(arr);
+        return (1);
+    }
     init_ctx(&ctx);
     memset(&ctx.ops, 0, sizeof(ctx.ops));
-    counter = &ctx.ops;
-    parse_flags(argc, argv, &ctx);
-    parse_args(argc, argv, arr);
+    arr = parse_args(argc, argv, arr, &ctx);
+    ctx.disorder = compute_disorder(arr, ctx.n);
+    if (ctx.disorder == 0.0f)
+    {
+        if (ctx.bench)
+            print_bench(&ctx);
+        free(arr);
+        return (0);
+    }
     
     return (0);
 }

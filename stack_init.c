@@ -66,7 +66,6 @@ t_stack	*stack_init(int argc, char **argv, int i)
 {
 	t_stack		*a;
 	char		**nbs;
-	int			j;
 
 	a = NULL;
 	while (i < argc)
@@ -74,10 +73,8 @@ t_stack	*stack_init(int argc, char **argv, int i)
 		nbs = split(argv[i], ' ');
 		if (argv[i][0])
 		{
-			j = 0;
 			if (!add_tokens(&a, nbs))
-				return (NULL);			
-			j++;	
+				return (NULL);
 		}
 		free_split(nbs);
 		i++;
