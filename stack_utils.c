@@ -46,3 +46,27 @@ void	free_stack(t_stack **s)
 		*s = tmp;
 	}
 }
+
+int	max_pos(t_stack *stack)
+{
+    int	pos;
+    int	max_pos;
+    int	max;
+
+    pos = 0;
+    max_pos = 0;
+    if (stack == NULL)
+        return (0);
+    max = stack->number;
+    while (stack)
+    {
+        if (stack->number > max)
+        {
+            max = stack->number;
+            max_pos = pos;
+        }
+        pos++;
+        stack = stack->next;
+    }
+    return (max_pos);
+}

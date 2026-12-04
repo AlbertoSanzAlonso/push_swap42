@@ -62,8 +62,8 @@ int	parse_args(int argc, char **argv, int *arr)
 	}
 	return (1);
 }
-/*
-int	has_duplicates(int *arr, int n)
+
+int	args_dup(int *arr, int n)
 {
 	int	i;
 	int	j;
@@ -81,7 +81,7 @@ int	has_duplicates(int *arr, int n)
 		i++;
 	}
 	return (0);
-}*/
+}
 /*
 int	main(int argc, char **argv)
 {

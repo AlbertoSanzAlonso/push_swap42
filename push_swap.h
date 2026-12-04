@@ -53,29 +53,35 @@ typedef struct s_ctx
 int		safe_atoi(char *s, int *out);
 int		is_valid_int(char *s);
 int		parse_args(int argc, char **argv, int *arr);
-int		has_duplicates(int *arr, int n);
+int		args_dup(int *arr, int n);
 
 // Utils
 
-char	**ft_split(char const *s, char c);
-void	free_stack(t_stack **stack);
+int		stack_len(t_stack *s);
+int		is_sorted(t_stack *s);
+int		has_dup(t_stack *a, int n);
+void	free_stack(t_stack **s);
+int		max_pos(t_stack *stack);
 float	compute_disorder(t_stack *stack);
+void	free_split(char **stack);
 char	*ft_strtrim(char const *s1, char const *set);
-int	ft_printf(const char *format, ...);
+int		ft_printf(const char *format, ...);
+char	**ft_split(char const *s, char c);
 
 // Operations
 
-void	push(t_stack **dst, t_stack **src, char letter);
-void	swap(t_stack **stack, char letter);
-void	swap_all(t_stack **b, t_stack **a);
-void	rotate(t_stack **stack, char letter);
-void	rotate_all(t_stack **b, t_stack **a);
-void	rotate_rev(t_stack **stack, char letter);
-void	rotate_rev_all(t_stack **b, t_stack **a);
+void	push(t_stack **dst, t_stack **src, char letter, t_opscount *ops_counter);
+void	rotate(t_stack **stack, char letter, t_opscount *ops_counter);
+void	rotate_all(t_stack **b, t_stack **a, t_opscount *ops_counter);
+void	rotate_rev(t_stack **stack, char letter, t_opscount *ops_counter);
+void	rotate_rev_all(t_stack **b, t_stack **a, t_opscount *ops_counter);
+void	swap(t_stack **stack, char letter, t_opscount *ops_counter);
+void	swap_all(t_stack **b, t_stack **a, t_opscount *ops_counter);
 
 // Algoritms
 
-void    complex_sort(t_stack **a, t_stack **b, t_opscount *ops_counter, int max_bits);
-void  simple_sort(t_stack **b, t_stack **a, t_opscount *counter);
+void	simple_sort(t_stack **b, t_stack **a, t_opscount *counter);
+void    sort_medium(t_stack **a, t_stack **b, t_opscount *counter);
+void	complex_sort(t_stack **a, t_stack **b, t_opscount *ops_counter, int max_bits);
 
 #endif
