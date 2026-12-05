@@ -12,31 +12,6 @@
 
 #include "../push_swap.h"
 
-static void	stack_index(t_stack **node)
-{
-	t_stack	*current;
-	t_stack	*cmp;
-	t_stack	*first;
-
-	if (!node || !*node)
-		return ;
-	cmp = *node;
-	current = *node;
-	first = *node;
-	while (current)
-	{
-		current->rel_pos = 0;
-		while (cmp)
-		{
-			if (cmp->number < current->number)
-				current->rel_pos++;
-			cmp = cmp->next;
-		}
-		cmp = first;
-		current = current->next;
-	}
-}
-
 static int	count_bits(int nb)
 {
 	int	bits_size;

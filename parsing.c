@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-int	safe_atoi(char *s, int *out)
+static int	safe_atoi(char *s, int *out)
 {
 	long	result;
 	long	limit;
@@ -48,6 +48,26 @@ static int	is_valid_int(char *s)
 	return (1);
 }
 
+static int	args_dup(int *arr, int n)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (i < (n - 1))
+	{
+		j = i + 1;
+		while (j < n)
+		{
+			if (arr[i] == arr[j])
+				return (1);
+			j++;
+		}
+		i++;
+	}
+	return (0);
+}
+
 int	parse_args(int argc, char **argv, int *arr, t_ctx *ctx)
 {
 	int	i;
@@ -72,49 +92,3 @@ int	parse_args(int argc, char **argv, int *arr, t_ctx *ctx)
 		return (0);
 	return (1);
 }
-
-int	args_dup(int *arr, int n)
-{
-	int	i;
-	int	j;
-
-	i = 0;
-	while (i < (n - 1))
-	{
-		j = i + 1;
-		while (j < n)
-		{
-			if (arr[i] == arr[j])
-				return (1);
-			j++;
-		}
-		i++;
-	}
-	return (0);
-}
-/*
-int	main(int argc, char **argv)
-{
-	int	*arr;
-	int	i;
-
-	i = 0;
-	if (argc == 1)
-		return (0);
-	arr = malloc(sizeof(int) * (argc - 1));
-	if (!arr)
-		return (1);
-	if (!parse_args(argc, argv, arr) || has_duplicates(arr, argc - 1))
-	{
-		free(arr);
-		write(2, "Error\n", 6);
-		return (1);
-	}
-	while (i < argc - 1)
-	{
-		printf("%d\n", arr[i]);
-		i++;
-	}
-	free(arr);
-	return (0);
-}*/

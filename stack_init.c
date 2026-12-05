@@ -3,6 +3,31 @@
 #include <string.h>
 #include <limits.h>
 
+static void	stack_index(t_stack **node)
+{
+	t_stack	*current;
+	t_stack	*cmp;
+	t_stack	*first;
+
+	if (!node || !*node)
+		return ;
+	cmp = *node;
+	current = *node;
+	first = *node;
+	while (current)
+	{
+		current->rel_pos = 0;
+		while (cmp)
+		{
+			if (cmp->number < current->number)
+				current->rel_pos++;
+			cmp = cmp->next;
+		}
+		cmp = first;
+		current = current->next;
+	}
+}
+
 static	t_stack	*new_node(int n)
 {
 	t_stack	*node;
@@ -39,24 +64,18 @@ static int add_tokens(t_stack **a, char **nbs)
 	j = 0;
 	while (nbs[j])
 	{
-		if (is_valid_int(nbs[j]))
-		{
-			if (!safe_atoi(nbs[j], &n) || has_dup(*a, n))
-			{
-				free_stack(a);
-				return (free_split(nbs), 0);
-			}
-			else
-			{
-				node = new_node(n);
-				add_back(a, node);
-			}
-		}
-		else
+		if (!is_valid_int(nbs[j]) || !safe_atoi(nbs[j], &n) || has_dup(*a, n))
 		{
 			free_stack(a);
 			return (free_split(nbs), 0);
 		}
+		node = new_node(n);
+		if (!node)
+		{
+			free_stack(a);
+			return (free_split(nbs), 0);
+		}
+		add_back(a, node);
 		j++;
 	}
 	return (1);
@@ -70,7 +89,12 @@ t_stack	*stack_init(int argc, char **argv, int i)
 	a = NULL;
 	while (i < argc)
 	{
-		nbs = split(argv[i], ' ');
+		nbs = ft_split(argv[i], ' ');
+		if (!nbs)
+		{
+			free_stack(&a);
+			return (NULL);
+		}
 		if (argv[i][0])
 		{
 			if (!add_tokens(&a, nbs))
@@ -79,5 +103,6 @@ t_stack	*stack_init(int argc, char **argv, int i)
 		free_split(nbs);
 		i++;
 	}
+	stack_index(&a);
 	return (a);
 }

@@ -2,6 +2,11 @@
 
 static int	set_strategy(char *s, t_ctx *ctx)
 {
+	if (ft_strcmp(s, "--simple") == 0)
+	{
+		ctx->strategy = STRAT_SIMPLE;
+		return (1);
+	}
 	if (ft_strcmp(s, "--medium") == 0)
 	{
 		ctx->strategy = STRAT_MEDIUM;
@@ -20,18 +25,11 @@ static int	set_strategy(char *s, t_ctx *ctx)
 	return (0);
 }
 
-int	set_flag(char *s, t_ctx *ctx)
+static int	set_flag(char *s, t_ctx *ctx)
 {
 	if (ft_strcmp(s, "--bench") == 0)
-	{
+		
 		ctx->bench = 1;
-		return (1);
-	}
-	if (ft_strcmp(s, "--simple") == 0)
-	{
-		ctx->strategy = STRAT_SIMPLE;
-		return (1);
-	}
 	return (set_strategy(s, ctx));
 }
 

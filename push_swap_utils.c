@@ -12,24 +12,30 @@
 
 #include "push_swap.h"
 
-float	compute_disorder(t_stack *stack)
+float	compute_disorder(int *arr, int n)
 {
+	int		i;
+	int		j;
 	float	mistakes;
 	float	total_pairs;
-	t_stack	*cmp;
-	
+
+	if (!arr || n < 2)
+		return (0.0f);
 	mistakes = 0;
 	total_pairs = 0;
-	while (stack && stack->next)
-	{	
-		cmp = stack->next;
-		total_pairs += 1;
-		if(stack->number > cmp->number)
-			mistakes += 1;
-		stack = stack->next;
+	i = 0;
+	while (i < n - 1)
+	{
+		j = i + 1;
+		while (j < n)
+		{
+			total_pairs += 1;
+			if (arr[i] > arr[j])
+				mistakes += 1;
+			j++;
+		}
+		i++;
 	}
-	if (total_pairs == 0)
-		return (0);
 	return (mistakes / total_pairs);
 }
 
