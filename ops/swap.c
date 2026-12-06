@@ -14,6 +14,8 @@
 
 void	swap(t_stack **stack, char letter, t_opscount *ops_counter)
 {
+	if (!stack || !*stack || !(*stack)->next)
+		return ;
 	t_stack	*first;
 	t_stack	*second;
 
@@ -36,7 +38,7 @@ void	swap(t_stack **stack, char letter, t_opscount *ops_counter)
 
 void	swap_all(t_stack **b, t_stack **a, t_opscount *ops_counter)
 {
-	if (!a || !*a || !b || !*b)
+	if (!a || !*a || !(*a)->next || !b || !*b || !(*b)->next)
 		return ;
 	swap(a, 'r', ops_counter);
 	swap(b, 'r', ops_counter);
