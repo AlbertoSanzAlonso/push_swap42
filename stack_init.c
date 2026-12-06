@@ -47,8 +47,10 @@ static	t_stack	*new_node(int n)
 	node = malloc(sizeof(t_stack));
 	if (!node)
 		return (NULL);
-	memset(node, 0, sizeof(t_stack));
+//	memset(node, 0, sizeof(t_stack));
 	node->number = n;
+	node->rel_pos = 0;
+	node->next = NULL
 	return (node);
 }
 
