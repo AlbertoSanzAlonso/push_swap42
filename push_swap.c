@@ -59,7 +59,7 @@ int	main(int argc, char **argv)
 	init_ctx(&ctx);
 	i = parse_flags(argc, argv, &ctx);
 	if (i < 0)
-		return (write(2, "Error\n", 6), 1)
+		return (write(2, "Error\n", 6), 1);
 	if (i >= argc)
 		return (0);
 	ctx.a = stack_init(argc, argv, i);
