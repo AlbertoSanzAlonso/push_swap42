@@ -12,16 +12,12 @@
 
 #include "push_swap.h"
 
-float	compute_disorder(int *arr, int n)
+static float	count_inversions(int *arr, int n, float *mistakes)
 {
 	int		i;
 	int		j;
-	float	mistakes;
 	float	total_pairs;
 
-	if (!arr || n < 2)
-		return (0.0f);
-	mistakes = 0;
 	total_pairs = 0;
 	i = 0;
 	while (i < n - 1)
@@ -29,13 +25,25 @@ float	compute_disorder(int *arr, int n)
 		j = i + 1;
 		while (j < n)
 		{
-			total_pairs += 1;
+			total_pairs++;
 			if (arr[i] > arr[j])
-				mistakes += 1;
+				(*mistakes)++;
 			j++;
 		}
 		i++;
 	}
+	return (total_pairs);
+}
+
+float	compute_disorder(int *arr, int n)
+{
+	float	mistakes;
+	float	total_pairs;
+
+	if (!arr || n < 2)
+		return (0.0f);
+	mistakes = 0;
+	total_pairs = count_inversions(arr, n, &mistakes);
 	return (mistakes / total_pairs);
 }
 

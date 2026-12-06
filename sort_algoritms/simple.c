@@ -22,12 +22,6 @@ static int	is_sorted_three(t_stack *a)
 		&& a->next->number < a->next->next->number);
 }
 
-static void	simple_sort_two(t_stack **a, t_opscount *counter)
-{
-	if (*a && (*a)->next && (*a)->number > (*a)->next->number)
-		swap(a, 'a', counter);
-}
-
 static void	simple_sort_three(t_stack **a, t_opscount *counter)
 {
 	while (!is_sorted_three(*a))
@@ -62,35 +56,40 @@ static int	get_min_position(t_stack *a)
 	return (position);
 }
 
-void	simple_sort(t_stack **b, t_stack **a, t_opscount *counter)
+static void	move_min_to_b(t_stack **a, t_stack **b, t_opscount *counter)
 {
 	int	len;
 	int	position;
 
+	len = stack_len(*a);
+	position = get_min_position(*a);
+	if (position <= len / 2)
+	{
+		while (position-- > 0)
+			rotate(a, 'a', counter);
+	}
+	else
+	{
+		position = len - position;
+		while (position-- > 0)
+			rotate_rev(a, 'a', counter);
+	}
+	push(b, a, 'a', counter);
+}
+
+void	simple_sort(t_stack **b, t_stack **a, t_opscount *counter)
+{
 	if (!a || !b)
 		return ;
-	len = stack_len(*a);
-	if (len <= 1)
+	if (stack_len(*a) <= 1)
 		return ;
 	while (stack_len(*a) > 3)
-	{
-		len = stack_len(*a);
-		position = get_min_position(*a);
-		if (position <= len / 2)
-		{
-			while (position-- > 0)
-				rotate(a, 'a', counter);
-		}
-		else
-		{
-			position = len - position;
-			while (position-- > 0)
-				rotate_rev(a, 'a', counter);
-		}
-		push(b, a, 'a', counter);
-	}
+		move_min_to_b(a, b, counter);
 	if (stack_len(*a) == 2)
-		simple_sort_two(a, counter);
+	{
+		if ((*a)->number > (*a)->next->number)
+			swap(a, 'a', counter);
+	}
 	else if (stack_len(*a) == 3)
 		simple_sort_three(a, counter);
 	while (*b)

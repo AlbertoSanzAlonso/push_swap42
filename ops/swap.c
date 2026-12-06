@@ -29,7 +29,7 @@ void	swap(t_stack **stack, char letter, t_opscount *ops_counter)
 	}
 	else if (letter == 'b')
 	{
-	write(1, "sb\n", 3);
+		write(1, "sb\n", 3);
 		ops_counter->sb++;
 	}
 }

@@ -48,6 +48,20 @@ void	rotate_all(t_stack **b, t_stack **a, t_opscount *ops_counter)
 	ops_counter->rr++;
 }
 
+static void	rotate_reverse_output(char letter, t_opscount *ops_counter)
+{
+	if (letter == 'a')
+	{
+		write(1, "rra\n", 4);
+		ops_counter->rra++;
+	}
+	else if (letter == 'b')
+	{
+		write(1, "rrb\n", 4);
+		ops_counter->rrb++;
+	}
+}
+
 void	rotate_rev(t_stack **stack, char letter, t_opscount *ops_counter)
 {
 	t_stack	*last;
@@ -65,16 +79,7 @@ void	rotate_rev(t_stack **stack, char letter, t_opscount *ops_counter)
 	second_last->next = NULL;
 	last->next = *stack;
 	*stack = last;
-	if (letter == 'a')
-	{
-		write(1, "rra\n", 4);
-		ops_counter->rra++;
-	}
-	else if (letter == 'b')
-	{
-		write(1, "rrb\n", 4);
-		ops_counter->rrb++;
-	}
+	rotate_reverse_output(letter, ops_counter);
 }
 
 void	rotate_rev_all(t_stack **b, t_stack **a, t_opscount *ops_counter)
