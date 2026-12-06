@@ -1,9 +1,21 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parsing.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: asanz-al <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/05 23:41:15 by asanz-al          #+#    #+#             */
+/*   Updated: 2026/12/05 23:43:00 by asanz-al         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 #include <unistd.h>
 #include <stdlib.h>
 #include <stdio.h>
 
-static int	safe_atoi(char *s, int *out)
+int	safe_atoi(char *s, int *out)
 {
 	long	result;
 	long	limit;
@@ -29,7 +41,7 @@ static int	safe_atoi(char *s, int *out)
 	return (1);
 }
 
-static int	is_valid_int(char *s)
+int	is_valid_int(char *s)
 {
 	int	i;
 
@@ -48,7 +60,7 @@ static int	is_valid_int(char *s)
 	return (1);
 }
 
-static int	args_dup(int *arr, int n)
+int	args_dup(int *arr, int n)
 {
 	int	i;
 	int	j;
@@ -77,15 +89,15 @@ int	parse_args(int argc, char **argv, int *arr, t_ctx *ctx)
 	k = 0;
 	while (i < argc)
 	{
-    	if (is_flag(argv[i]))
-    	{
-        	i++;
-        	continue ;
-    	}
-    	if (!is_valid_int(argv[i]) || !safe_atoi(argv[i], &arr[k]))
+		if (argv[i][0] == '-' && argv[i][1] == '-')
+		{
+			i++;
+			continue ;
+		}
+		if (!is_valid_int(argv[i]) || !safe_atoi(argv[i], &arr[k]))
 			return (0);
-    	k++;
-    	i++;
+		k++;
+		i++;
 	}
 	ctx->n = k;
 	if (args_dup(arr, ctx->n))

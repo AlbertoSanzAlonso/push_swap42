@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   flags.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: asanz-al <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/05 23:39:41 by asanz-al          #+#    #+#             */
+/*   Updated: 2026/12/05 23:40:55 by asanz-al         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 static int	set_strategy(char *s, t_ctx *ctx)
@@ -28,12 +40,11 @@ static int	set_strategy(char *s, t_ctx *ctx)
 static int	set_flag(char *s, t_ctx *ctx)
 {
 	if (ft_strcmp(s, "--bench") == 0)
-		
 		ctx->bench = 1;
 	return (set_strategy(s, ctx));
 }
 
-int	parse_flags(int	argc, char **argv, t_ctx *ctx)
+int	parse_flags(int argc, char **argv, t_ctx *ctx)
 {
 	int	i;
 

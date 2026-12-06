@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   stack_utils.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: asanz-al <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/05 23:28:11 by asanz-al          #+#    #+#             */
+/*   Updated: 2026/12/05 23:34:14 by asanz-al         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 int	stack_len(t_stack *s)
@@ -49,24 +61,24 @@ void	free_stack(t_stack **s)
 
 int	max_pos(t_stack *stack)
 {
-    int	pos;
-    int	max_pos;
-    int	max;
+	int	pos;
+	int	max_pos;
+	int	max;
 
-    pos = 0;
-    max_pos = 0;
-    if (stack == NULL)
-        return (0);
-    max = stack->number;
-    while (stack)
-    {
-        if (stack->number > max)
-        {
-            max = stack->number;
-            max_pos = pos;
-        }
-        pos++;
-        stack = stack->next;
-    }
-    return (max_pos);
+	pos = 0;
+	max_pos = 0;
+	if (stack == NULL)
+		return (0);
+	max = stack->number;
+	while (stack)
+	{
+		if (stack->number > max)
+		{
+			max = stack->number;
+			max_pos = pos;
+		}
+		pos++;
+		stack = stack->next;
+	}
+	return (max_pos);
 }

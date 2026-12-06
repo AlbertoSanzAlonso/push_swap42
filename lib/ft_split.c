@@ -109,6 +109,8 @@ char	**ft_split(char const *s, char c)
 		if (*s == '\0')
 		{
 			tab = malloc(sizeof(char *));
+			if (!tab)
+				return (NULL);
 			tab[0] = NULL;
 			return (tab);
 		}
@@ -116,36 +118,19 @@ char	**ft_split(char const *s, char c)
 		if (!tab)
 			return (NULL);
 		tab[0] = ft_strdup(s);
+		if (!tab[0])
+		{
+			free(tab);
+			return (NULL);
+		}
 		tab[1] = NULL;
 		return (tab);
 	}
 	nmemb = ft_allocsize(s, c);
 	tab = ft_calloc(nmemb + 1, sizeof(char *));
-	tab = ft_alloc_grid(s, tab, c, nmemb);
+	if (!tab)
+		return (NULL);
+	if (!ft_alloc_grid(s, tab, c, nmemb))
+		return (NULL);
 	return (ft_fill_grid(tab, s, c, nmemb));
 }
-/*
-int	main(void)
-{
-	char const	*s = "///Hola//que/tal/estas///";
-	char	c;
-	char	**result;
-	int	i;
-
-	c = '/';
-	i = 0;
-	result = ft_split(s, c);
-	while (i < 4)
-	{
-		printf("%s\n", result[i]);
-		i++;
-	}
-	i = 0;
-	while (i < 4)
-	{
-		free(result[i]);
-		i++;
-	}
-	free(result);
-	return (0);
-}*/

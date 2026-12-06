@@ -6,7 +6,7 @@
 /*   By: asanz-al <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 17:04:21 by asanz-al          #+#    #+#             */
-/*   Updated: 2026/11/18 18:39:59 by asanz-al         ###   ########.fr       */
+/*   Updated: 2026/12/05 23:26:10 by asanz-al         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,11 +41,15 @@ float	compute_disorder(int *arr, int n)
 
 void	free_split(char **stack)
 {
+	int	i;
+
 	if (!stack)
 		return ;
-	if (*stack)
+	i = 0;
+	while (stack[i])
 	{
-		free(*stack);
-		*stack = NULL;
+		free(stack[i]);
+		i++;
 	}
+	free(stack);
 }

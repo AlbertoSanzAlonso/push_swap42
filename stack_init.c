@@ -1,9 +1,21 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   stack_init.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: asanz-al <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/05 23:27:46 by asanz-al          #+#    #+#             */
+/*   Updated: 2026/12/05 23:31:47 by asanz-al         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 #include <stdio.h>
 #include <string.h>
 #include <limits.h>
 
-static void	stack_index(t_stack **node)
+void	stack_index(t_stack **node)
 {
 	t_stack	*current;
 	t_stack	*cmp;
@@ -55,7 +67,7 @@ static void	add_back(t_stack **s, t_stack *node)
 	tmp->next = node;
 }
 
-static int add_tokens(t_stack **a, char **nbs)
+static int	add_tokens(t_stack **a, char **nbs)
 {
 	int		j;
 	int		n;
