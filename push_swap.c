@@ -54,14 +54,17 @@ int	main(int argc, char **argv)
 	t_ctx	ctx;
 	int		i;
 
+	if (argc < 2)
+		return (0);
 	init_ctx(&ctx);
 	i = parse_flags(argc, argv, &ctx);
+	if (i < 0)
+		return (write(2, "Error\n", 6), 1)
+	if (i >= argc)
+		return (0);
 	ctx.a = stack_init(argc, argv, i);
 	if (!ctx.a)
-	{
-		write(2, "Error\n", 6);
-		return (1);
-	}
+		return (write(2, "Error\n", 6), 1);
 	compute_strategy(&ctx);
 	free_stack(&ctx.a);
 	free_stack(&ctx.b);
