@@ -20,6 +20,17 @@ static void	init_ctx(t_ctx *ctx)
 	ctx->disorder = 0.0f;
 	ctx->strategy = STRAT_ADAPTIVE;
 	ctx->bench = 0;
+	ctx->ops.sa = 0;
+	ctx->ops.sb = 0;
+	ctx->ops.ss = 0;
+	ctx->ops.pa = 0;
+	ctx->ops.pb = 0;
+	ctx->ops.ra = 0;
+	ctx->ops.rb = 0;
+	ctx->ops.rr = 0;
+	ctx->ops.rra = 0;
+	ctx->ops.rrb = 0;
+	ctx->ops.rrr = 0;
 }
 
 void	compute_strategy(t_ctx *ctx)
