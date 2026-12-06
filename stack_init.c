@@ -50,7 +50,7 @@ static	t_stack	*new_node(int n)
 //	memset(node, 0, sizeof(t_stack));
 	node->number = n;
 	node->rel_pos = 0;
-	node->next = NULL
+	node->next = NULL;
 	return (node);
 }
 
