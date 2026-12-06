@@ -37,6 +37,8 @@ void	compute_strategy(t_ctx *ctx)
 {
 	if (!ctx || !ctx->a)
 		return ;
+	if (is_sorted(ctx->a))
+		return ;
 	if (ctx->strategy == STRAT_SIMPLE)
 		simple_sort(&ctx->b, &ctx->a, &ctx->ops);
 	else if (ctx->strategy == STRAT_MEDIUM)
