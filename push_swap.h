@@ -6,7 +6,7 @@
 /*   By: asanz-al <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 23:27:22 by asanz-al          #+#    #+#             */
-/*   Updated: 2026/12/05 23:39:14 by asanz-al         ###   ########.fr       */
+/*   Updated: 2026/12/07 13:12:53 by anmarti2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 # include <unistd.h>
 # include <stdlib.h>
-# include "lib/ft_printf.h"
+# include "lib/ft_libft.h"
 
 // Types
 
@@ -73,16 +73,8 @@ int		has_dup(t_stack *a, int n);
 void	free_stack(t_stack **s);
 int		max_pos(t_stack *stack);
 void	stack_index(t_stack **node);
-float	compute_disorder(int *arr, int n);
+float	compute_disorder(t_stack *stack, int n);
 void	free_split(char **stack);
-char	*ft_strtrim(char const *s1, char const *set);
-char	*ft_strchr(char const *s, int c);
-char	*ft_strdup(char const *s);
-size_t	ft_strlen(char const *s);
-void	*ft_calloc(size_t nmemb, size_t size);
-int		ft_printf(const char *format, ...);
-char	**ft_split(char const *s, char c);
-int		ft_strcmp(char *s1, char *s2);
 t_stack	*stack_init(int argc, char **argv, int i);
 int		is_valid_int(char *s);
 int		safe_atoi(char *s, int *out);
@@ -103,5 +95,14 @@ void	swap_all(t_stack **b, t_stack **a, t_opscount *counter);
 void	simple_sort(t_stack **b, t_stack **a, t_opscount *counter);
 void	sort_medium(t_stack **a, t_stack **b, t_opscount *counter);
 void	complex_sort(t_stack **a, t_stack **b, t_opscount *ops_counter);
+
+// Bench
+
+void	put_str(char *s);
+void	put_nbr(int n);
+void	put_disorder(float d);
+int		total_ops(t_opscount *o);
+void	print_bench(t_ctx *ctx);
+float	list_disorder(t_stack *a);
 
 #endif

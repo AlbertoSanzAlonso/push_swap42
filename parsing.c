@@ -95,12 +95,12 @@ int	parse_args(int argc, char **argv, int *arr, t_ctx *ctx)
 			continue ;
 		}
 		if (!is_valid_int(argv[i]) || !safe_atoi(argv[i], &arr[k]))
-			return (0);
+			return (write(2, "Error\n", 6), 0);
 		k++;
 		i++;
 	}
 	ctx->n = k;
 	if (args_dup(arr, ctx->n))
-		return (0);
+		return (write(2, "Error\n", 6), 0);
 	return (1);
 }

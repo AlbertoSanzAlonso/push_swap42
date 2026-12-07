@@ -14,11 +14,11 @@
 
 void	swap(t_stack **stack, char letter, t_opscount *ops_counter)
 {
-	if (!stack || !*stack || !(*stack)->next)
-		return ;
 	t_stack	*first;
 	t_stack	*second;
 
+	if (!stack || !*stack || !(*stack)->next)
+		return ;
 	first = *stack;
 	second = (*stack)->next;
 	first->next = second->next;

@@ -6,7 +6,7 @@
 /*   By: asanz-al <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 23:39:41 by asanz-al          #+#    #+#             */
-/*   Updated: 2026/12/05 23:40:55 by asanz-al         ###   ########.fr       */
+/*   Updated: 2026/12/07 13:44:36 by anmarti2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,10 @@ static int	set_strategy(char *s, t_ctx *ctx)
 static int	set_flag(char *s, t_ctx *ctx)
 {
 	if (ft_strcmp(s, "--bench") == 0)
+	{
 		ctx->bench = 1;
+		return (1);
+	}
 	return (set_strategy(s, ctx));
 }
 
@@ -54,7 +57,7 @@ int	parse_flags(int argc, char **argv, t_ctx *ctx)
 	while (i < argc && argv[i][0] == '-' && argv[i][1] == '-')
 	{
 		if (!set_flag(argv[i], ctx))
-			return (-1);
+			return (0);
 		i++;
 	}
 	return (i);

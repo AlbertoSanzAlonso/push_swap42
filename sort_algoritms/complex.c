@@ -59,6 +59,8 @@ void	sorter(t_stack **a, t_stack **b, t_opscount *ops_counter, int max_bits)
 		i = 0;
 		while (i < len)
 		{
+			if (!*a)
+				break ;
 			if ((((*a)->rel_pos >> bits_pos) & 1) == 0)
 				push(b, a, 'a', ops_counter);
 			else
@@ -77,7 +79,6 @@ void	complex_sort(t_stack **a, t_stack **b, t_opscount *ops_counter)
 
 	if (!a || !*a || !b)
 		return ;
-	stack_index(a);
 	max_bits = get_max_bits(a);
 	sorter(a, b, ops_counter, max_bits);
 }
