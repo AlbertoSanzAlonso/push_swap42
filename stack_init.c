@@ -103,8 +103,9 @@ t_stack	*stack_init(int argc, char **argv, int i)
 	while (i < argc)
 	{
 		nbs = ft_split(argv[i], ' ');
-		if (!nbs)
+		if (!nbs || !nbs[0])
 		{
+			free_split(nbs);
 			free_stack(&a);
 			return (NULL);
 		}

@@ -21,7 +21,7 @@ static int	chunk_sizer(int stack_size)
 		return (stack_size / 5);
 	}
 	if (stack_size <= 500)
-		return (57);
+		return (stack_size / 14);
 	return (50);
 }
 
