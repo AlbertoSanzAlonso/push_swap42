@@ -6,7 +6,7 @@
 /*   By: asanz-al <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 23:39:41 by asanz-al          #+#    #+#             */
-/*   Updated: 2026/12/07 13:44:36 by anmarti2         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:24:18 by asanz-al         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,6 @@ int	parse_flags(int argc, char **argv, t_ctx *ctx)
 	int	i;
 
 	i = 1;
-//	ctx->strategy = STRAT_ADAPTIVE;
 	ctx->bench = 0;
 	while (i < argc && argv[i][0] == '-' && argv[i][1] == '-')
 	{
