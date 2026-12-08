@@ -6,7 +6,7 @@
 /*   By: asanz-al <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 18:32:51 by asanz-al          #+#    #+#             */
-/*   Updated: 2026/11/26 13:11:25 by anmarti2         ###   ########.fr       */
+/*   Updated: 2026/12/08 22:20:00 by anmarti2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,16 +36,6 @@ void	rotate(t_stack **stack, char letter, t_opscount *ops_counter)
 		write(1, "rb\n", 3);
 		ops_counter->rb++;
 	}
-}
-
-void	rotate_all(t_stack **b, t_stack **a, t_opscount *ops_counter)
-{
-	if (!a || !*a || !(*a)->next || !b || !*b || !(*b)->next)
-		return ;
-	rotate(a, 'r', ops_counter);
-	rotate(b, 'r', ops_counter);
-	write(1, "rr\n", 3);
-	ops_counter->rr++;
 }
 
 static void	rotate_reverse_output(char letter, t_opscount *ops_counter)
@@ -80,14 +70,4 @@ void	rotate_rev(t_stack **stack, char letter, t_opscount *ops_counter)
 	last->next = *stack;
 	*stack = last;
 	rotate_reverse_output(letter, ops_counter);
-}
-
-void	rotate_rev_all(t_stack **b, t_stack **a, t_opscount *ops_counter)
-{
-	if (!a || !*a || !(*a)->next || !b || !*b || !(*b)->next)
-		return ;
-	rotate_rev(a, 'r', ops_counter);
-	rotate_rev(b, 'r', ops_counter);
-	write(1, "rrr\n", 4);
-	ops_counter->rrr++;
 }

@@ -1,46 +1,47 @@
-NAME = push_swap
+NAME		= push_swap
 
-CC = cc
-CFLAGS = -Wall -Wextra -Werror -g
+CC			= cc
+CFLAGS		= -Wall -Wextra -Werror
+INCLUDES	= -I.
 
-SRCS = \
-	push_swap.c \
-	push_swap_utils.c \
-	parsing.c \
-	flags.c \
-	stack_init.c \
-	stack_utils.c \
-	ops/push.c \
-	ops/rotate.c \
-	ops/swap.c \
-	sort_algoritms/simple.c \
-	sort_algoritms/medium.c \
-	sort_algoritms/complex.c \
-	lib/ft_calloc.c \
-	lib/ft_split.c \
-	lib/ft_strchr.c \
-	lib/ft_strcmp.c \
-	lib/ft_strdup.c \
-	lib/ft_strlen.c \
-	lib/ft_strtrim.c \
-	bench.c \
-	bench_utils.c
+RM			= rm -f
 
-OBJS = $(SRCS:.c=.o)
+SRCS		= \
+			push_swap.c \
+			push_swap_utils.c \
+			parsing.c \
+			flags.c \
+			stack_init.c \
+			stack_utils.c \
+			ops/push.c \
+			ops/rotate.c \
+			ops/swap.c \
+			sort_algoritms/simple.c \
+			sort_algoritms/medium.c \
+			sort_algoritms/complex.c \
+			lib/ft_calloc.c \
+			lib/ft_split.c \
+			lib/ft_strcmp.c \
+			lib/ft_strlen.c \
+			bench.c \
+			bench_utils.c
+
+OBJS		= $(SRCS:.c=.o)
+HEADERS		= push_swap.h lib/ft_libft.h
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
-%.o: %.c push_swap.h
-	$(CC) $(CFLAGS) -c $< -o $@
+%.o: %.c $(HEADERS)
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:
-	rm -f $(OBJS)
+	$(RM) $(OBJS)
 
 fclean: clean
-	rm -f $(NAME)
+	$(RM) $(NAME)
 
 re: fclean all
 

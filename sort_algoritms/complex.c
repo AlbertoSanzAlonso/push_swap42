@@ -6,79 +6,99 @@
 /*   By: asanz-al <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 20:27:30 by asanz-al          #+#    #+#             */
-/*   Updated: 2026/11/26 13:30:07 by anmarti2         ###   ########.fr       */
+/*   Updated: 2026/12/08 22:20:00 by anmarti2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static int	count_bits(int nb)
+static int	chunk_sizer(int stack_size)
 {
-	int	bits_size;
-
-	bits_size = 0;
-	while (nb)
-	{
-		nb = nb / 2;
-		bits_size++;
-	}
-	return (bits_size);
+	if (stack_size <= 100)
+		return (stack_size / 6 + 1);
+	return (stack_size / 13 + 1);
 }
 
-static int	get_max_bits(t_stack **node)
+static void	push_chunks(t_stack **a, t_stack **b,
+	t_opscount *counter, int size)
 {
-	t_stack	*current;
-	t_stack	*bigger;
-	int		max_bits;
-
-	max_bits = 0;
-	if (!node || !*node)
-		return (0);
-	current = *node;
-	bigger = current;
-	while (current)
-	{
-		if (current->rel_pos > bigger->rel_pos)
-			bigger = current;
-		current = current->next;
-	}
-	max_bits = count_bits(bigger->rel_pos);
-	return (max_bits);
-}
-
-void	sorter(t_stack **a, t_stack **b, t_opscount *ops_counter, int max_bits)
-{
-	int	bits_pos;
 	int	i;
-	int	len;
+	int	chunk;
 
-	len = stack_len(*a);
-	bits_pos = 0;
-	while (bits_pos < max_bits)
+	i = 0;
+	chunk = chunk_sizer(size);
+	while (*a)
 	{
-		i = 0;
-		while (i < len)
+		if ((*a)->rel_pos <= i)
 		{
-			if (!*a)
-				break ;
-			if ((((*a)->rel_pos >> bits_pos) & 1) == 0)
-				push(b, a, 'a', ops_counter);
-			else
-				rotate(a, 'a', ops_counter);
+			push(b, a, 'a', counter);
+			if (*b && (*b)->next)
+				rotate(b, 'b', counter);
 			i++;
 		}
-		while (*b)
-			push(a, b, 'b', ops_counter);
-		bits_pos++;
+		else if ((*a)->rel_pos <= i + chunk)
+		{
+			push(b, a, 'a', counter);
+			i++;
+		}
+		else
+			rotate(a, 'a', counter);
+	}
+}
+
+static int	get_max_position(t_stack *b)
+{
+	int	position;
+	int	max_position;
+	int	max_value;
+
+	position = 0;
+	max_position = 0;
+	max_value = b->rel_pos;
+	while (b)
+	{
+		if (b->rel_pos > max_value)
+		{
+			max_value = b->rel_pos;
+			max_position = position;
+		}
+		position++;
+		b = b->next;
+	}
+	return (max_position);
+}
+
+static void	restore_stack(t_stack **a, t_stack **b, t_opscount *counter)
+{
+	int	position;
+	int	len;
+
+	while (*b)
+	{
+		position = get_max_position(*b);
+		len = stack_len(*b);
+		if (position <= len / 2)
+		{
+			while (position-- > 0)
+				rotate(b, 'b', counter);
+		}
+		else
+		{
+			position = len - position;
+			while (position-- > 0)
+				rotate_rev(b, 'b', counter);
+		}
+		push(a, b, 'b', counter);
 	}
 }
 
 void	complex_sort(t_stack **a, t_stack **b, t_opscount *ops_counter)
 {
-	int	max_bits;
+	int	stack_size;
 
 	if (!a || !*a || !b)
 		return ;
-	max_bits = get_max_bits(a);
-	sorter(a, b, ops_counter, max_bits);
+	stack_size = stack_len(*a);
+	push_chunks(a, b, ops_counter, stack_size);
+	restore_stack(a, b, ops_counter);
 }

@@ -4,3 +4,9 @@ push_swap
 *.out
 *.swp
 .*.swp
+traces.txt
+checker_linux
+checker_Mac
+pro_checker
+Push-Swap-Tester/
+0

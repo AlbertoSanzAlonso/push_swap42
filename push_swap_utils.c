@@ -61,15 +61,3 @@ void	free_split(char **stack)
 	}
 	free(stack);
 }
-
-float	list_disorder(t_stack *stack)
-{
-	float	mistakes;
-	float	total_pairs;
-
-	mistakes = 0;
-	total_pairs = count_inversions(stack, &mistakes);
-	if (total_pairs == 0)
-		return (0.0f);
-	return (mistakes / total_pairs);
-}

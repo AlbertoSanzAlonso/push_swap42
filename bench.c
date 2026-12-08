@@ -28,14 +28,12 @@ static char	*complexity(t_ctx *ctx)
 	if (ctx->strategy == STRAT_SIMPLE)
 		return ("O(n^2)");
 	if (ctx->strategy == STRAT_MEDIUM)
-		return ("O(n\xe2\x88\x9an)");
+		return ("chunks");
 	if (ctx->strategy == STRAT_COMPLEX)
-		return ("O(n log n)");
-	if (ctx->disorder < 0.2f)
-		return ("O(n)");
-	if (ctx->disorder < 0.5f)
-		return ("O(n\xe2\x88\x9an)");
-	return ("O(n log n)");
+		return ("chunks");
+	if (ctx->n <= 5 || ctx->disorder < 0.2f)
+		return ("O(n^2)");
+	return ("chunks");
 }
 
 static void	print_ops_1(t_opscount *o)

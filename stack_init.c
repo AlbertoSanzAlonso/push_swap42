@@ -37,7 +37,7 @@ void	stack_index(t_stack **node)
 	}
 }
 
-static	t_stack	*new_node(int n)
+static t_stack	*new_node(int n)
 {
 	t_stack	*node;
 

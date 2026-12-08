@@ -6,7 +6,7 @@
 /*   By: asanz-al <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 23:41:15 by asanz-al          #+#    #+#             */
-/*   Updated: 2026/12/05 23:43:00 by asanz-al         ###   ########.fr       */
+/*   Updated: 2026/12/08 22:20:00 by asanz-al         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,50 +54,5 @@ int	is_valid_int(char *s)
 		else
 			return (0);
 	}
-	return (1);
-}
-
-int	args_dup(int *arr, int n)
-{
-	int	i;
-	int	j;
-
-	i = 0;
-	while (i < (n - 1))
-	{
-		j = i + 1;
-		while (j < n)
-		{
-			if (arr[i] == arr[j])
-				return (1);
-			j++;
-		}
-		i++;
-	}
-	return (0);
-}
-
-int	parse_args(int argc, char **argv, int *arr, t_ctx *ctx)
-{
-	int	i;
-	int	k;
-
-	i = 1;
-	k = 0;
-	while (i < argc)
-	{
-		if (argv[i][0] == '-' && argv[i][1] == '-')
-		{
-			i++;
-			continue ;
-		}
-		if (!is_valid_int(argv[i]) || !safe_atoi(argv[i], &arr[k]))
-			return (write(2, "Error\n", 6), 0);
-		k++;
-		i++;
-	}
-	ctx->n = k;
-	if (args_dup(arr, ctx->n))
-		return (write(2, "Error\n", 6), 0);
 	return (1);
 }

@@ -60,11 +60,9 @@ ARG="4 67 3 87 23"; ./push_swap $ARG | ./checker_OS $ARG
 
 ### Referencias y documentación
 
-* **Algoritmos de ordenación y estructuras de datos:** Documentación general sobre pilas (*stacks*), listas doblemente enlazadas y complejidad algorítmica ($O(n \log n)$ vs $O(n^2)$).
+* **Algoritmos de ordenación y estructuras de datos:** Pilas (*stacks*), listas enlazadas y estrategias por chunks / selección según el desorden.
 
-* **Algoritmo Radix Sort:** Artículos y visualizadores de la comunidad de 42 sobre optimización de movimientos en `push_swap` (cálculo de costes de rotación y *chunks*).
-
-* **Push Swap Visualizer:** Herramienta gráfica utilizada para depurar y observar el comportamiento de las pilas en tiempo real.
+* **Push Swap Visualizer:** Herramienta gráfica para depurar y observar el comportamiento de las pilas en tiempo real.
 
 ### Uso de Inteligencia Artificial
 

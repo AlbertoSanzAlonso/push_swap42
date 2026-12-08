@@ -6,7 +6,7 @@
 /*   By: asanz-al <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 17:24:52 by asanz-al          #+#    #+#             */
-/*   Updated: 2026/12/06 17:24:56 by asanz-al         ###   ########.fr       */
+/*   Updated: 2026/12/08 22:10:00 by asanz-al         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,43 +15,34 @@
 static int	chunk_sizer(int stack_size)
 {
 	if (stack_size <= 100)
-	{
-		if (stack_size < 5)
-			return (1);
-		return (stack_size / 5);
-	}
-	if (stack_size <= 500)
-		return (stack_size / 14);
-	return (50);
+		return (stack_size / 6 + 1);
+	return (stack_size / 13 + 1);
 }
 
 static void	push_chunks(t_stack **a, t_stack **b,
-	t_opscount *counter, int stack_size)
+	t_opscount *counter, int size)
 {
-	int	chunk;
-	int	lower;
-	int	upper;
-	int	len;
 	int	i;
+	int	chunk;
 
-	chunk = chunk_sizer(stack_size);
-	lower = 0;
-	upper = chunk;
-	while (lower < stack_size)
+	i = 0;
+	chunk = chunk_sizer(size);
+	while (*a)
 	{
-		if (upper > stack_size)
-			upper = stack_size;
-		len = stack_len(*a);
-		i = 0;
-		while (i++ < len && *a)
+		if ((*a)->rel_pos <= i)
 		{
-			if ((*a)->rel_pos >= lower && ((*a)->rel_pos < upper))
-				push(b, a, 'a', counter);
-			else
-				rotate(a, 'a', counter);
+			push(b, a, 'a', counter);
+			if (*b && (*b)->next)
+				rotate(b, 'b', counter);
+			i++;
 		}
-		lower = upper;
-		upper += chunk;
+		else if ((*a)->rel_pos <= i + chunk)
+		{
+			push(b, a, 'a', counter);
+			i++;
+		}
+		else
+			rotate(a, 'a', counter);
 	}
 }
 
@@ -87,8 +78,10 @@ static void	restore_stack(t_stack **a, t_stack **b, t_opscount *counter)
 		position = get_max_position(*b);
 		len = stack_len(*b);
 		if (position <= len / 2)
+		{
 			while (position-- > 0)
 				rotate(b, 'b', counter);
+		}
 		else
 		{
 			position = len - position;

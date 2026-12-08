@@ -6,7 +6,7 @@
 /*   By: asanz-al <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 23:27:22 by asanz-al          #+#    #+#             */
-/*   Updated: 2026/12/07 13:12:53 by anmarti2         ###   ########.fr       */
+/*   Updated: 2026/12/08 22:20:00 by anmarti2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,9 @@
 # include "lib/ft_libft.h"
 # include <unistd.h>
 # include <stdlib.h>
-# include <string.h>
 # include <limits.h>
 
-// Types
+/* Types */
 
 typedef enum e_strategy
 {
@@ -62,49 +61,46 @@ typedef struct s_ctx
 	int			bench;
 }	t_ctx;
 
-// Parsing
+/* Parsing */
 
-int		parse_args(int argc, char **argv, int *arr, t_ctx *ctx);
 int		parse_flags(int argc, char **argv, t_ctx *ctx);
+int		is_valid_int(char *s);
+int		safe_atoi(char *s, int *out);
 
-// Utils
+/* Stack */
 
+t_stack	*stack_init(int argc, char **argv, int i);
+void	stack_index(t_stack **node);
 int		stack_len(t_stack *s);
 int		is_sorted(t_stack *s);
 int		has_dup(t_stack *a, int n);
 void	free_stack(t_stack **s);
-int		max_pos(t_stack *stack);
-void	stack_index(t_stack **node);
-float	compute_disorder(t_stack *stack, int n);
 void	free_split(char **stack);
-t_stack	*stack_init(int argc, char **argv, int i);
-int		is_valid_int(char *s);
-int		safe_atoi(char *s, int *out);
-void	compute_strategy(t_ctx *ctx);
 
-// Operations
+/* Strategy */
+
+void	compute_strategy(t_ctx *ctx);
+float	compute_disorder(t_stack *stack, int n);
+
+/* Operations */
 
 void	push(t_stack **dst, t_stack **src, char letter, t_opscount *counter);
 void	rotate(t_stack **stack, char letter, t_opscount *counter);
-void	rotate_all(t_stack **b, t_stack **a, t_opscount *counter);
 void	rotate_rev(t_stack **stack, char letter, t_opscount *counter);
-void	rotate_rev_all(t_stack **b, t_stack **a, t_opscount *counter);
 void	swap(t_stack **stack, char letter, t_opscount *counter);
-void	swap_all(t_stack **b, t_stack **a, t_opscount *counter);
 
-// Algoritms
+/* Algorithms */
 
 void	simple_sort(t_stack **b, t_stack **a, t_opscount *counter);
 void	sort_medium(t_stack **a, t_stack **b, t_opscount *counter);
-void	complex_sort(t_stack **a, t_stack **b, t_opscount *ops_counter);
+void	complex_sort(t_stack **a, t_stack **b, t_opscount *counter);
 
-// Bench
+/* Bench */
 
 void	put_str(char *s);
 void	put_nbr(int n);
 void	put_disorder(float d);
 int		total_ops(t_opscount *o);
 void	print_bench(t_ctx *ctx);
-float	list_disorder(t_stack *a);
 
 #endif
