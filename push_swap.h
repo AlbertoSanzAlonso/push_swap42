@@ -13,9 +13,11 @@
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
+# include "lib/ft_libft.h"
 # include <unistd.h>
 # include <stdlib.h>
-# include "lib/ft_libft.h"
+# include <string.h>
+# include <limits.h>
 
 // Types
 

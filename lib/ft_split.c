@@ -70,29 +70,6 @@ static char	**ft_alloc_grid(const char *s, char **container, char c, int size)
 	return (container);
 }
 
-static char	**ft_split_empty(char const *s, char c)
-{
-	char	**tab;
-
-	if (!*s)
-	{
-		tab = malloc(sizeof(char *));
-		if (!tab)
-			return (NULL);
-		tab[0] = NULL;
-		return (tab);
-	}
-	tab = malloc(sizeof(char *) * 2);
-	if (!tab)
-		return (NULL);
-	(void)c;
-	tab[0] = ft_strdup(s);
-	if (!tab[0])
-		return (ft_freegrid(tab, 1));
-	tab[1] = NULL;
-	return (tab);
-}
-
 char	**ft_split(char const *s, char c)
 {
 	size_t	nmemb;
@@ -100,8 +77,6 @@ char	**ft_split(char const *s, char c)
 
 	if (!s)
 		return (NULL);
-	if (!c)
-		return (ft_split_empty(s, c));
 	nmemb = ft_allocsize(s, c);
 	tab = ft_calloc(nmemb + 1, sizeof(char *));
 	if (!tab)

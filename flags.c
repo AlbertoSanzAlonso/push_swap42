@@ -52,7 +52,7 @@ int	parse_flags(int argc, char **argv, t_ctx *ctx)
 	int	i;
 
 	i = 1;
-	ctx->strategy = STRAT_ADAPTIVE;
+//	ctx->strategy = STRAT_ADAPTIVE;
 	ctx->bench = 0;
 	while (i < argc && argv[i][0] == '-' && argv[i][1] == '-')
 	{

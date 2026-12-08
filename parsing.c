@@ -11,9 +11,6 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <unistd.h>
-#include <stdlib.h>
-#include <stdio.h>
 
 int	safe_atoi(char *s, int *out)
 {

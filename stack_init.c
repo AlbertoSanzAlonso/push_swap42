@@ -11,9 +11,6 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
-#include <string.h>
-#include <limits.h>
 
 void	stack_index(t_stack **node)
 {
